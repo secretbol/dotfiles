@@ -14,6 +14,13 @@ text_size = 14
 font = "SF Pro"
 # Code, the editor's markup, and the terminal.
 code_font = "SF Mono"
+# The widest a line of text is, in the reader and the editor, in em of
+# the text size: 35 (the default) is about 70 letters. Below 20, the
+# text fills the whole window.
+text_width = 50
+# The widest a table, a code block or a picture may grow past the
+# text, in em. Below 40, they keep to the text's width.
+block_width = 80
 # Count the tasks due today and overdue on the Dock icon.
 dock_badge = true
 
