@@ -145,12 +145,12 @@ ok "merged"
 # ---------------------------------------------------------------------------- #
 # Push
 # ---------------------------------------------------------------------------- #
-if ((! push)); then
+if ((!push)); then
     warn "not pushed (--no-push); run 'git push' when ready"
     exit 0
 fi
 
-if ((! assume_yes)); then
+if ((!assume_yes)); then
     read -r -p "Push $BRANCH to origin ($(git remote get-url origin))? [y/N] " answer
     if [[ ! "$answer" =~ ^[Yy]$ ]]; then
         warn "not pushed; run 'git push' when ready"
