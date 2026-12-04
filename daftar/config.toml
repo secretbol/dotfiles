@@ -54,7 +54,8 @@ digest_time = "09:00"
 [terminal]
 # Empty is the login shell in $SHELL.
 shell = ""
-font_size = 13
+# The same size as Elabrava's font.size.
+font_size = 12
 
 [export]
 # `daftar-cli export`, which the app's Export as PDF runs: an SVG or PNG at
