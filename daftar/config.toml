@@ -63,4 +63,4 @@ font_size = 12
 # logo.png (a company's) has that logo too, on the other side.
 logo = "~/.config/daftar/1995parham-logo.svg"
 # The words at the foot of every page, beside the page count.
-footer = "Parham Alvani · parham.alvani@gmail.com"
+footer = "Parham Alvani · alvani.p271@gmail.com"
