@@ -245,6 +245,7 @@ search() {
 }
 
 # preview <row>: draw the picture in the terminal, from its 330 px rendition.
+# The chafa of the dotfiles (bin/bin/chafa) picks the format for Elabrava.
 preview() {
     local url
     [ "$ask" = true ] && command -v chafa >/dev/null 2>&1 || return 0

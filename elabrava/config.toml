@@ -6,7 +6,7 @@
 # a change with a key that is not valid is not taken at all. Either
 # way the app says which keys are wrong.
 #
-# Written from `Elabrava --print-config` of 0.5.1, with our values.
+# Written from `Elabrava --print-config` of 0.5.3, with our values.
 # Elabrava reads one setting on one line: a list split over lines (as a
 # TOML formatter writes it) makes each of its lines unreadable, and then
 # the app refuses the whole change. scripts/elabrava.sh checks for this.
@@ -21,7 +21,7 @@
 # Elabrava draws the icons with Symbols Nerd Font Mono.
 family = "Maple Mono"
 # The size of the text, in points.
-size = 12.0
+size = 11.0
 # A style of the family for the regular and italic text, such as
 # "Medium" or "Light"; bold text takes the family's Bold. Empty, or
 # a style the family does not have, is its Regular. The app carries
@@ -182,6 +182,10 @@ hotkey = "ctrl+`"
 height = 0.4
 # Hide the panel when you click another window or app.
 hide_on_blur = true
+# A tmux session (of tmux's default server) for the panel's terminal
+# to attach to, or make when it does not run; empty for a plain
+# shell. With tmux the panel's work goes on after Elabrava quits.
+tmux_session = ""
 
 [session]
 # Save the windows and their tabs when Elabrava quits, and open them
@@ -194,16 +198,32 @@ restore = true
 # Each tab is a tmux client of one session of tmux's default server,
 # and tmux is as in any terminal: its prefix, status bar, copy mode
 # and popups. At launch a tab opens for each session, in place of
-# [session] restore, and ⌘T asks for the name of a session to open
-# or make. Closing a tab detaches its client; the session goes on.
-# On: a tab per session, with Ctrl+Space and the status bar as before.
+# [session] restore. ⌘T lists the running sessions, tmuxp's layouts
+# and the hosts of ~/.ssh/config: type to find one, or a new name to
+# make that session. A layout is loaded when its session does not
+# run; a host gets ssh, and tmux there. Closing a tab detaches its
+# client; the session goes on.
+# On: a tab per session, with Ctrl+Space and the status bar as before;
+# ⌘T opens tmux/tmuxp's layouts and the hosts of ~/.ssh/*.cfg.
 tabs = true
-# The session to make at launch when tmux has none.
+# The session to make at launch when tmux has none, and the one an
+# ssh tab attaches to on its host (or makes there).
 session = "Main"
+# A tmuxp layout (its file's name without .yaml) that makes the
+# session at launch when no session runs; empty makes a plain one.
+# main is this host's layout (tmuxp/main.yaml, linked by install.sh).
+layout = "main"
+# A session made while Elabrava runs (by a script, or in another
+# terminal) that no client shows gets a tab behind the one in front.
+follow = true
+# A notification that names a tmux window when its bell rings, or
+# with tmux's monitor-activity or monitor-silence on, when it has
+# output or goes silent, while its session's tab is not in front.
+notify = true
 
 [images]
 # Show the images a program sends with the kitty graphics protocol,
-# such as `kitty +kitten icat`, `chafa` or `yazi`. false drops every
+# such as `chafa` or `yazi`. false drops every
 # image and tells programs the terminal has none.
 enabled = true
 # The memory the images of one screen may take, in MiB; past it the
