@@ -13,6 +13,23 @@
                     "name": "Qwen3 8B"
                 }
             }
+        },
+        "apfel": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "apfel (Apple on-device)",
+            "options": {
+                "baseURL": "http://127.0.0.1:11434/v1"
+            },
+            "models": {
+                "apple-foundationmodel": {
+                    "name": "Apple Foundation Model",
+                    "tool_call": true,
+                    "limit": {
+                        "context": 8192,
+                        "output": 2048
+                    }
+                }
+            }
         }
     }
 }

@@ -14,6 +14,8 @@ usage() {
 
 root=${root:?"root must be set"}
 
+export additionals=("apfel")
+
 main_brew() {
     require_brew opencode
 }
@@ -45,10 +47,18 @@ main() {
     # is written out with the local model as the default, or opencode starts
     # on its own cloud model. rm first: writing through the link would change
     # the shared file.
+    # apfel (Apple on-device model, macOS) serves the same port as ollama.
+    local model=""
     if command -v ollama >/dev/null 2>&1; then
+        model="ollama/qwen3:8b"
+    elif command -v apfel >/dev/null 2>&1; then
+        model="apfel/apple-foundationmodel"
+    fi
+
+    if [[ -n "${model}" ]]; then
         rm -f "${config_dir}/opencode.json"
-        jq '. + {model: "ollama/qwen3:8b"}' "$root/opencode/opencode.json" >"${config_dir}/opencode.json"
-        action "opencode" "opencode.json written with ollama/qwen3:8b as the default model"
+        jq --arg model "${model}" '. + {model: $model}' "$root/opencode/opencode.json" >"${config_dir}/opencode.json"
+        action "opencode" "opencode.json written with ${model} as the default model"
     else
         linker "opencode" "$root/opencode/opencode.json" "${config_dir}/opencode.json"
     fi
